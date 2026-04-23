@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EliteWear Luxury Fashion</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f4f4;
+overflow-x:hidden;
+}
+
+.navbar{
+background:white;
+padding:18px 0;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.navbar-brand{
+font-size:34px;
+font-weight:800;
+letter-spacing:2px;
+color:#111 !important;
+}
+
+.nav-link{
+color:#111 !important;
+margin-left:18px;
+font-weight:500;
+transition:0.3s;
+}
+
+.nav-link:hover{
+color:#b8894f !important;
+}
+
+.hero{
+height:100vh;
+background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:78px;
+font-weight:900;
+}
+
+.hero p{
+font-size:24px;
+margin-top:15px;
+}
+
+.hero-btn{
+padding:15px 45px;
+border:2px solid white;
+background:transparent;
+color:white;
+font-size:22px;
+border-radius:50px;
+margin-top:25px;
+transition:0.4s;
+}
+
+.hero-btn:hover{
+background:white;
+color:black;
+transform:scale(1.05);
+}
+
+.section-title{
+text-align:center;
+font-size:48px;
+font-weight:800;
+margin:80px 0 40px;
+color:#111;
+}
+
+.search-box{
+max-width:700px;
+margin:auto;
+margin-top:60px;
+}
+
+.category-card{
+background:white;
+padding:35px;
+border-radius:22px;
+text-align:center;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+transition:0.4s;
+height:100%;
+}
+
+.category-card:hover{
+transform:translateY(-10px);
+box-shadow:0 14px 30px rgba(0,0,0,0.15);
+}
+
+.category-card i{
+font-size:52px;
+color:#b8894f;
+margin-bottom:15px;
+}
+
+.product-card{
+border:none;
+border-radius:24px;
+overflow:hidden;
+background:white;
+box-shadow:0 5px 18px rgba(0,0,0,0.08);
+transition:0.4s;
+}
+
+.product-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(0,0,0,0.18);
+}
+
+.product-card img{
+height:360px;
+object-fit:cover;
+}
+
+.price{
+font-size:28px;
+font-weight:bold;
+}
+
+.buy-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#111;
+color:white;
+font-weight:bold;
+transition:0.3s;
+}
+
+.buy-btn:hover{
+background:#b8894f;
+}
+
+.offer-banner{
+background:#111;
+color:white;
+padding:70px 20px;
+text-align:center;
+margin-top:80px;
+}
+
+.offer-banner h2{
+font-size:56px;
+font-weight:900;
+}
+
+.feature-box{
+background:white;
+padding:35px;
+text-align:center;
+border-radius:20px;
+box-shadow:0 5px 18px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.feature-box:hover{
+transform:translateY(-8px);
+}
+
+.feature-box i{
+font-size:48px;
+color:#b8894f;
+margin-bottom:15px;
+}
+
+.payment-card{
+background:#111;
+color:white;
+border-radius:25px;
+}
+
+.pay-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#b8894f;
+color:white;
+font-weight:bold;
+}
+
+footer{
+background:#111;
+color:white;
+padding:45px 0;
+text-align:center;
+margin-top:80px;
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:46px;
+}
+
+.hero p{
+font-size:18px;
+}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container">
+<a class="navbar-brand" href="#">EliteWear</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto align-items-center">
+<li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+<li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+<li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+<li class="nav-item ms-3">
+<i class="fa-solid fa-cart-shopping fa-lg"></i>
+<span class="badge bg-danger" id="cart-count">0</span>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+<h1>Luxury Fashion Collection</h1>
+<p>Modern Style For Every Occasion</p>
+<button class="hero-btn">Explore Collection</button>
+</div>
+</section>
+
+<section class="container search-box">
+<div class="input-group shadow-lg">
+<input type="text" class="form-control form-control-lg" placeholder="Search Fashion Products..." id="searchInput" onkeyup="searchProducts()">
+<button class="btn btn-dark px-4">
+<i class="fa-solid fa-magnifying-glass"></i>
+</button>
+</div>
+</section>
+
+<section class="container" id="categories">
+<h2 class="section-title">Top Categories</h2>
+
+<div class="row g-4">
+<div class="col-lg-3 col-md-4 col-6">
+<div class="category-card">
+<i class="fa-solid fa-shirt"></i>
+<h5>Men Fashion</h5>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-6">
+<div class="category-card">
+<i class="fa-solid fa-person-dress"></i>
+<h5>Women Fashion</h5>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-6">
+<div class="category-card">
+<i class="fa-solid fa-shoe-prints"></i>
+<h5>Footwear</h5>
+</div>
+</div>
+
+<div class="col-lg-3 col-md-4 col-6">
+<div class="category-card">
+<i class="fa-solid fa-gem"></i>
+<h5>Accessories</h5>
+</div>
+</div>
+</div>
+</section>
+
+<section class="container" id="products">
+<h2 class="section-title">Trending Products</h2>
+
+<div class="row g-4" id="productContainer">
+
+<div class="col-lg-4 col-md-6">
+<div class="card product-card">
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop">
+<div class="card-body">
+<h4>Designer Dress</h4>
+<p>Elegant fashion dress for modern women.</p>
+<div class="d-flex justify-content-between align-items-center mb-3">
+<span class="price">₹5,999</span>
+<span class="badge bg-warning text-dark">Trending</span>
+</div>
+<button class="buy-btn" onclick="buyNow('Designer Dress')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-6">
+<div class="card product-card">
+<img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1000&auto=format&fit=crop">
+<div class="card-body">
+<h4>Luxury Jacket</h4>
+<p>Premium winter jacket collection.</p>
+<div class="d-flex justify-content-between align-items-center mb-3">
+<span class="price">₹8,499</span>
+<span class="badge bg-success">Best Seller</span>
+</div>
+<button class="buy-btn" onclick="buyNow('Luxury Jacket')">Buy Now</button>
+</div>
+</div>
+</div>
+
+<div class="col-lg-4 col-md-6">
+<div class="card product-card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000&auto=format&fit=crop">
+<div class="card-body">
+<h4>Premium Sneakers</h4>
+<p>Comfortable stylish sneakers for all-day wear.</p>
+<div class="d-flex justify-content-between align-items-center mb-3">
+<span class="price">₹4,499</span>
+<span class="badge bg-danger">Hot Deal</span>
+</div>
+<button class="buy-btn" onclick="buyNow('Premium Sneakers')">Buy Now</button>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="offer-banner">
+<h2>FASHION MEGA SALE</h2>
+<p>Flat 70% OFF On Exclusive Collections</p>
+</section>
+
+<section class="container" id="features">
+<h2 class="section-title">Why Choose EliteWear</h2>
+
+<div class="row g-4">
+<div class="col-md-4">
+<div class="feature-box">
+<i class="fa-solid fa-truck-fast"></i>
+<h4>Fast Delivery</h4>
+<p>Lightning fast delivery across India.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="feature-box">
+<i class="fa-solid fa-lock"></i>
+<h4>Secure Payment</h4>
+<p>Safe and secure payment system.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="feature-box">
+<i class="fa-solid fa-headset"></i>
+<h4>24/7 Support</h4>
+<p>Friendly customer support anytime.</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="modal fade" id="paymentModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content payment-card">
+<div class="modal-header border-0">
+<h3 class="modal-title">Secure Checkout</h3>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="text-center mb-4">
+<i class="fa-solid fa-credit-card" style="font-size:60px;color:#b8894f"></i>
+<p class="mt-2">100% Secure Payment Gateway</p>
+</div>
+
+<h5 id="product-name"></h5>
+
+<input type="text" class="form-control mb-3" placeholder="Card Holder Name">
+<input type="text" class="form-control mb-3" placeholder="Card Number">
+
+<div class="row">
+<div class="col-md-6">
+<input type="text" class="form-control mb-3" placeholder="MM/YY">
+</div>
+<div class="col-md-6">
+<input type="password" class="form-control mb-3" placeholder="CVV">
+</div>
+</div>
+
+<div class="d-flex gap-2 mb-3">
+<button class="btn btn-light w-100"><i class="fa-brands fa-google-pay"></i> GPay</button>
+<button class="btn btn-light w-100"><i class="fa-brands fa-paypal"></i> PayPal</button>
+</div>
+
+<button class="pay-btn" onclick="completePayment()">Pay Securely</button>
+</div>
+</div>
+</div>
+</div>
+
+<footer>
+<h3>EliteWear</h3>
+<p>Luxury Fashion Shopping Experience</p>
+<p>© 2025 All Rights Reserved</p>
+</footer>
+
+<script>
+let cart=0;
+
+function buyNow(product){
+cart++;
+document.getElementById('cart-count').innerText=cart;
+document.getElementById('product-name').innerText=product;
+
+let modal=new bootstrap.Modal(document.getElementById('paymentModal'));
+modal.show();
+}
+
+function completePayment(){
+alert('Payment Successful! Order Placed Successfully');
+let modal=bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+modal.hide();
+}
+
+function searchProducts(){
+let input=document.getElementById('searchInput').value.toLowerCase();
+let products=document.querySelectorAll('.product-card');
+
+products.forEach(product=>{
+let text=product.innerText.toLowerCase();
+
+if(text.includes(input)){
+product.parentElement.style.display='block';
+}else{
+product.parentElement.style.display='none';
+}
+});
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
